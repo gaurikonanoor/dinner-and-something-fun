@@ -70,11 +70,12 @@ textarea{min-height:90px;resize:vertical}
 .ghost{font:inherit;font-size:16px;background:transparent;color:var(--ink);padding:6px 14px;min-height:42px;cursor:pointer;border:2px solid var(--line);border-radius:14px 5px 12px 4px/4px 12px 5px 14px}
 .msg{font-size:17px;color:var(--mute);min-height:1.5em}
 .msg.ok{color:var(--co)}
-footer{padding:24px max(5vw,16px);color:var(--mute);font-size:16px;text-align:center}
+footer{padding:36px max(5vw,16px) 40px;color:var(--mute);font-size:16px;text-align:center;display:grid;justify-items:center;gap:8px}
+.cat{width:110px;color:var(--co)}
 .dood{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.scene{justify-self:start;max-width:320px}}
-@media(prefers-reduced-motion:no-preference){.wave{animation:wave 1.6s ease-in-out infinite;transform-origin:322px 118px}@keyframes wave{50%{transform:rotate(-22deg)}}}
+@media(prefers-reduced-motion:no-preference){.tail{animation:flick 2.4s ease-in-out infinite;transform-origin:49px 29px}@keyframes flick{50%{transform:rotate(-14deg)}}.wave{animation:wave 1.6s ease-in-out infinite;transform-origin:322px 118px}@keyframes wave{50%{transform:rotate(-22deg)}}}
 .count{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 18px;font-size:19px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .picks li{background:#dce4ff;padding:4px 12px;border:2px solid var(--line);border-radius:14px 5px 12px 4px/4px 12px 5px 14px;font-size:17px}
@@ -188,7 +189,10 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
   </section>
 </main>
 <div class="bar" id="bar"><a class="go sketch" href="#b" id="barlink">Next: message us</a></div>
-<footer>Made for friends of Gauri &amp; Balraj.</footer>
+<footer>
+  <svg class="cat" viewBox="0 0 64 52" role="img" aria-label="Stick figure cat"><g class="dood" filter="url(#wob)"><circle cx="20" cy="21" r="9"/><path d="M13.5 15 L12 5 L18.5 12.5 M26.5 15 L28 5 L21.5 12.5"/><path d="M17 20h.1 M23 20h.1" stroke-width="4"/><path d="M18 25 q2 1.5 4 0" stroke-width="2.5"/><path d="M11 24 h-6 M29 24 h6" stroke-width="2"/><path d="M28 27 L49 29"/><path d="M31 28 L28 42 M35 28 L36 42 M45 29 L43 42 M49 29 L52 42"/><path class="tail" d="M49 29 q9 -1 8 -12 q-1 -5 3 -7"/></g></svg>
+  <span>Made for friends of Gauri &amp; Balraj.</span>
+</footer>
 
 <script>
 {
