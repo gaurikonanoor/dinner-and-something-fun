@@ -95,8 +95,9 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .evlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .evrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);color:var(--co);padding:10px 14px;border:2px solid var(--iv);border-radius:14px 5px 12px 4px/4px 12px 5px 14px}
 .evrow.on{background:var(--tom);color:var(--iv);border-color:var(--tom)}.evrow.on .evx,.evrow.on a{color:var(--iv)}
-.evpick{all:unset;cursor:pointer;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;align-items:baseline}
-.evd{font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1;grid-row:span 2;white-space:nowrap}
+.evpick{all:unset;cursor:pointer;display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 14px;align-items:baseline}
+.evd{font-family:Caveat,cursive;font-weight:700;font-size:23px;line-height:1.05;grid-row:span 2;align-self:start}
+.evd span{display:block;white-space:nowrap}.evd .to{font-size:19px;opacity:.85}
 .evt{font-size:19px;line-height:1.2}
 .evx{font-size:15px;color:var(--mute)}
 .evrow a{color:var(--co);font-size:15px;white-space:nowrap}
@@ -227,6 +228,7 @@ const pad=n=>String(n).padStart(2,"0");
 const todayS=(()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())})();
 const dt=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
 const short=s=>dt(s).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const dateHtml=e=>`<span>${esc(short(e.d))}</span>`+(e.e&&e.e!==e.d?`<span class="to">to ${esc(short(e.e))}</span>`:"");
 const range=e=>e.e&&e.e!==e.d?short(e.d)+" – "+short(e.e):short(e.d);
 const safe=u=>/^https:\/\//.test(String(u||""))?String(u):"#";
 const upcoming=()=>EV?EV.events.map((e,i)=>({...e,i})).filter(e=>(e.e||e.d)>=todayS).sort((a,b)=>a.d.localeCompare(b.d)):[];
@@ -238,7 +240,7 @@ function drawEvents(){if(!EV)return;const S=EV.sources;
  if(src!=="all"&&!keys.includes(src))src="all";
  $("evfilters").innerHTML=[["all","Everything"],...keys.map(k=>[k,S[k].name])].map(([k,n])=>`<button type="button" class="chip sketch" aria-pressed="${k===src}" data-src="${esc(k)}">${esc(n)}</button>`).join("");
  const rows=list.filter(e=>src==="all"||e.s===src),cap=showAll?rows.length:10;
- $("evlist").innerHTML=rows.length?rows.slice(0,cap).map(e=>{const on=evPicked.has(e.i);return `<li class="evrow${on?" on":""}"><button type="button" class="evpick" aria-pressed="${on}" data-ev="${e.i}"><span class="evd">${esc(range(e))}</span><span class="evt">${esc(e.t)}</span><span class="evx">${esc(S[e.s]?.name||"")}${e.tm?" · "+esc(e.tm):""}${e.x?" · "+esc(e.x):""}</span></button><span><span class="add">${on?"Added":"Tap to add"}</span> · <a href="${esc(safe(e.u))}" target="_blank" rel="noopener">Details</a></span></li>`}).join(""):`<li class="none">Nothing listed right now.</li>`;
+ $("evlist").innerHTML=rows.length?rows.slice(0,cap).map(e=>{const on=evPicked.has(e.i);return `<li class="evrow${on?" on":""}"><button type="button" class="evpick" aria-pressed="${on}" data-ev="${e.i}"><span class="evd">${dateHtml(e)}</span><span class="evt">${esc(e.t)}</span><span class="evx">${esc(S[e.s]?.name||"")}${e.tm?" · "+esc(e.tm):""}${e.x?" · "+esc(e.x):""}</span></button><span><span class="add">${on?"Added":"Tap to add"}</span> · <a href="${esc(safe(e.u))}" target="_blank" rel="noopener">Details</a></span></li>`}).join(""):`<li class="none">Nothing listed right now.</li>`;
  $("more").hidden=rows.length<=cap&&!showAll;$("more").textContent=showAll?"Show fewer":`Show all ${rows.length}`;
  $("evnote").textContent=`Dates from each venue's website, last checked ${short(EV.updated)}. Check the venue's page before booking.`;
  $("whatson").hidden=!list.length;
