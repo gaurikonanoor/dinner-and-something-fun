@@ -1,0 +1,58 @@
+{
+"updated":"2026-12-03",
+"sources":{
+ "pov":{"name":"Pint of View","act":"Pint of View lecture","home":"https://offlyn.life/h/pintofview"},
+ "rs":{"name":"Ranga Shankara","act":"Live theatre","home":"https://rangashankara.org/book-tickets-2/"},
+ "jag":{"name":"Jagriti Theatre","act":"Live theatre","home":"https://www.jagrititheatre.com/jagriti-events-collections"},
+ "bic":{"name":"Bangalore International Centre","act":"Talks, panels and workshops","home":"https://bangaloreinternationalcentre.org/events/"},
+ "ag":{"name":"Atta Galatta","act":"Talks, panels and workshops","home":"https://attagalatta.com/calendarpage.php"}
+},
+"events":[
+{"s":"pov","t":"India's GDP is Up. But is India Doing Better? (Lecture #134)","d":"2026-12-05","tm":"2:00 pm","x":"Watson's, Indiranagar · from ₹699","u":"https://offlyn.life/e/indias-gdp"},
+{"s":"pov","t":"Lecture Festival, curated by Pint of View","d":"2026-12-19","tm":"9:00 am","x":"Jayamahal Palace Hotel · from ₹3,300","u":"https://offlyn.life/e/lecturefestival"},
+
+{"s":"rs","t":"Aatankavaadiya Aakasmika Saavu","d":"2026-12-03","tm":"7:30 pm","x":"Kannada · 100 min","u":"https://in.bookmyshow.com/plays/aatankavaadiya-aakasmika-saavu/ET00494988"},
+{"s":"rs","t":"The Star","d":"2026-12-04","tm":"7:30 pm","x":"Kannada · 70 min","u":"https://in.bookmyshow.com/plays/the-star/ET00475188"},
+{"s":"rs","t":"#36 Satisavitri Nivasa","d":"2026-12-05","tm":"3:30 pm & 7:30 pm","x":"Kannada · 100 min","u":"https://in.bookmyshow.com/plays/36-sati-savitri-nivasa/ET00396867"},
+{"s":"rs","t":"Gumma Banda Gumma","d":"2026-12-06","tm":"3:30 pm & 7:30 pm","x":"Kannada · 70 min","u":"https://in.bookmyshow.com/plays/gumma-banda-gumma/ET00509625"},
+{"s":"rs","t":"Door No.8","d":"2026-12-08","tm":"7:30 pm","x":"Kannada · 75 min","u":"https://in.bookmyshow.com/plays/door-no-08/etwan632d4"},
+{"s":"rs","t":"Nanna Janagalu","d":"2026-12-09","tm":"7:30 pm","x":"Kannada · 110 min","u":"https://rangashankara.org/book-tickets-2/"},
+{"s":"rs","t":"Between Us","d":"2026-12-10","tm":"7:30 pm","x":"Kannada & English · 90 min","u":"https://in.bookmyshow.com/plays/between-us/ET00525611"},
+{"s":"rs","t":"Andhayuga","d":"2026-12-11","tm":"7:30 pm","x":"Kannada · 120 min","u":"https://in.bookmyshow.com/plays/andha-yuga/etx5091227"},
+{"s":"rs","t":"Mahaprasthana","d":"2026-12-12","tm":"7:30 pm","x":"Kannada · 100 min","u":"https://in.bookmyshow.com/plays/mahaprasthana/etf136jlb8"},
+{"s":"rs","t":"Crabbby","d":"2026-12-13","tm":"11:00 am","x":"English · 40 min · ages 6+","u":"https://in.bookmyshow.com/plays/crabbby/ET00401782"},
+{"s":"rs","t":"The Hat Dance Disaster – An Anansi Story","d":"2026-12-13","tm":"4:00 pm","x":"English · 45 min · ages 5+","u":"https://in.bookmyshow.com/plays/the-hat-dance-disaster-an-anansi-story/ety106c52x"},
+{"s":"rs","t":"Beral ge Koral","d":"2026-12-15","tm":"7:30 pm","x":"Kannada · 90 min","u":"https://in.bookmyshow.com/plays/beralge-koral-drama/etn6m9j33y"},
+{"s":"rs","t":"Dirty Biryani","d":"2026-12-16","tm":"7:30 pm","x":"English & Hindi · 105 min","u":"https://in.bookmyshow.com/plays/dirty-biryani/ET00523638"},
+{"s":"rs","t":"Kanta Mattu Kanta","d":"2026-12-17","e":"2026-12-18","tm":"7:30 pm","x":"Kannada · 90 min","u":"https://in.bookmyshow.com/plays/kanta-mattu-kanta/et231mw791"},
+{"s":"rs","t":"Adaddella Olithe?","d":"2026-12-19","tm":"3:30 pm & 7:30 pm","x":"Kannada · 90 min","u":"https://in.bookmyshow.com/plays/kannada-play-aadaddella-olithe-100th-101st-shows/etxoreh6d7"},
+{"s":"rs","t":"Mavinagudi Colony","d":"2026-12-20","tm":"3:30 pm & 7:30 pm","x":"Kannada · 120 min","u":"https://in.bookmyshow.com/plays/maavingudi-colony/ethr12nvxt"},
+{"s":"rs","t":"Kolalu dot Comedy","d":"2026-12-22","tm":"7:30 pm","x":"Kannada · 105 min","u":"https://in.bookmyshow.com/plays/kolalu-dot-comedy/et38r7f3r3"},
+{"s":"rs","t":"Padukaa Kiriti","d":"2026-12-23","tm":"7:30 pm","x":"Kannada · 120 min","u":"https://rangashankara.org/book-tickets-2/"},
+{"s":"rs","t":"Kola","d":"2026-12-24","tm":"7:30 pm","x":"Kannada · 150 min","u":"https://rangashankara.org/book-tickets-2/"},
+{"s":"rs","t":"Male Nilluvavarege","d":"2026-12-25","tm":"3:30 pm & 7:30 pm","x":"Kannada · 100 min","u":"https://in.bookmyshow.com/plays/maley-nilluvavarege/et773rbdk5"},
+{"s":"rs","t":"Kindari Jogi","d":"2026-12-26","tm":"3:30 pm & 7:30 pm","x":"Kannada · 105 min","u":"https://rangashankara.org/book-tickets-2/"},
+{"s":"rs","t":"Old Man and the Sea","d":"2026-12-27","tm":"11:00 am","x":"Non-verbal · 45 min · ages 5+","u":"https://in.bookmyshow.com/plays/old-man-and-the-sea/ET00359314"},
+{"s":"rs","t":"Baro Baro Maleraya","d":"2026-12-27","tm":"4:00 pm","x":"Kannada · 45 min · ages 5+","u":"https://rangashankara.org/book-tickets-2/"},
+{"s":"rs","t":"H.O.T.G.I.R.L.S","d":"2026-12-29","tm":"7:30 pm","x":"Hindi & English · 90 min","u":"https://in.bookmyshow.com/plays/h-o-t-g-i-r-l-s/eti23w8144"},
+{"s":"rs","t":"Paaka Kranti","d":"2026-12-30","tm":"7:30 pm","x":"Kannada · 75 min","u":"https://in.bookmyshow.com/plays/paaka-kranthi/ET00358917"},
+{"s":"rs","t":"Mysuru Mallige","d":"2026-12-31","tm":"7:30 pm","x":"Kannada · 120 min","u":"https://rangashankara.org/book-tickets-2/"},
+
+{"s":"jag","t":"In Other News","d":"2026-12-06","tm":"3:30 pm & 7:30 pm","x":"Play","u":"https://www.jagrititheatre.com/in-other-news"},
+{"s":"jag","t":"Farewell: An Entropy of Separation","d":"2026-12-19","tm":"3:30 pm & 7:30 pm","x":"Play","u":"https://www.jagrititheatre.com/farewell-an-entropy-of-separation2"},
+{"s":"jag","t":"Famagusta","d":"2026-12-20","tm":"3:30 pm & 7:30 pm","x":"Play","u":"https://www.jagrititheatre.com/famagusta"},
+{"s":"jag","t":"Sapan Verma Live","d":"2027-01-24","tm":"3:30 pm & 7:30 pm","x":"Stand-up","u":"https://www.jagrititheatre.com/sapan-verma-live2"},
+
+{"s":"bic","t":"What's All the Song-and-Dance About?","d":"2026-12-03","tm":"6:30 pm","x":"Talk and demonstration","u":"https://bangaloreinternationalcentre.org/event/whats-all-the-song-and-dance-about/"},
+{"s":"bic","t":"The Sacred and the Erotic in Indian Art","d":"2026-12-04","e":"2026-12-06","tm":"Fri 6:30 pm, Sat & Sun 11:30 am","x":"Talk series","u":"https://bangaloreinternationalcentre.org/event/the-erotic-the-sacred-and-art-in-india/"},
+{"s":"bic","t":"Bengaluru Jatre 2026","d":"2026-12-04","e":"2026-12-13","tm":"","x":"Festival","u":"https://bangaloreinternationalcentre.org/event/bengaluru-jatre-2026/"},
+{"s":"bic","t":"Mast Mahila Mandali | Cool Ladies Club","d":"2026-12-05","tm":"11:30 am","x":"Film screening","u":"https://bangaloreinternationalcentre.org/event/mast-mahila-mandali/"},
+{"s":"bic","t":"Cradle to Grave: Welfare in India","d":"2026-12-05","tm":"6:30 pm","x":"Talk / panel","u":"https://bangaloreinternationalcentre.org/event/cradle-to-grave-welfare-in-india/"},
+{"s":"bic","t":"Cultivating Organisational Longevity","d":"2026-12-06","tm":"6:00 pm","x":"Talk / panel","u":"https://bangaloreinternationalcentre.org/event/cultivating-organisational-longevity/"},
+{"s":"bic","t":"Remaking the Indian Citizen (DAKSH Constitution Day Lecture)","d":"2026-12-06","tm":"6:30 pm","x":"Lecture","u":"https://bangaloreinternationalcentre.org/event/remaking-the-indian-citizen/"},
+
+{"s":"ag","t":"Rhyme and Rasam: Poetry That's Easy to Love","d":"2026-12-04","tm":"6:00 pm","x":"Poetry session","u":"https://attagalatta.com/event_page.php?eventid=EVT2262"},
+{"s":"ag","t":"Visualizing Oral Traditions","d":"2026-12-05","tm":"11:00 am","x":"Drawing workshop","u":"https://attagalatta.com/event_page.php?eventid=EVT2270"},
+{"s":"ag","t":"One-on-One","d":"2026-12-05","tm":"6:30 pm","x":"Book launch","u":"https://attagalatta.com/event_page.php?eventid=EVT2269"}
+]
+}
