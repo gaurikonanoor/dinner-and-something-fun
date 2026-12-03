@@ -211,7 +211,7 @@ const ACTS=[
  ["Pub quiz","Games","Teams of trivia nerds. We'll need you."],
  ["Bird watching with a club","Outdoors","An early morning walk with binoculars and experts."],
  ["Shopping (random)","Out and about","No list, no plan. We wander and see what we find."],
- ["Just dinner","Dinner","No activity, all conversation. Dinner is great too."]
+ ["Movies","Culture","Whatever's showing. Popcorn is not optional."]
 ];
 const KINDS=["All",...new Set(ACTS.map(a=>a[1]))];
 const $=id=>document.getElementById(id);
@@ -254,7 +254,7 @@ function message(){const ids=order();
  const evs=[...evPicked].map(i=>EV.events[i]).sort((a,b)=>a.d.localeCompare(b.d));
  if(evs.length)t+=`\n\nThese caught my eye:\n`+evs.map(e=>`• ${e.t} (${EV.sources[e.s]?.name||""}, ${range(e)}${e.tm?", "+e.tm:""})`).join("\n");
  if(!ids.length&&!evs.length)t+=`\n\n(Pick a few things from the menu above and they'll show up here.)`;
- else if(!(ids.length===1&&!evs.length&&ACTS[ids[0]][0]==="Just dinner"))t+=`\n\nPlus a meal together, obviously.`;
+ else t+=`\n\nPlus a meal together, obviously.`;
  return t}
 function drawMsg(){$("preview").value=message();syncWa()}
 function syncWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("preview").value)}
