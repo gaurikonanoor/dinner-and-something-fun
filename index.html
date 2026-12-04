@@ -34,13 +34,13 @@ header p{font-size:19px;max-width:44ch;margin:18px 0 0}
 h2{font-size:clamp(22px,2.8vw,32px)}
 .lede{color:var(--mute);margin:10px 0 20px;max-width:62ch}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chip{font:inherit;font-size:17px;background:var(--card);color:var(--ink);padding:8px 16px;min-height:44px;cursor:pointer}
+.chip{font:inherit;font-size:17px;background:var(--c,var(--card));color:var(--ink);padding:8px 16px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--co);color:var(--iv);border-color:var(--co)}
 :focus-visible{outline:3px dashed var(--co);outline-offset:3px}
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
-.item{all:unset;box-sizing:border-box;cursor:pointer;background:#dce4ff;padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;align-items:start;transition:transform .15s}
+.item{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c,#dce4ff);padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;align-items:start;transition:transform .15s}
 .item:nth-child(3n){transform:rotate(.6deg)}.item:nth-child(3n+1){transform:rotate(-.5deg)}
-.item:hover{transform:rotate(0) translateY(-2px);background:#c9d5ff}
+.item:hover{transform:rotate(0) translateY(-2px);background:color-mix(in srgb,var(--c,#dce4ff) 88%,#2147d6)}
 .item[aria-pressed=true],.item[aria-pressed=true]:hover{background:var(--co);color:var(--iv);border-color:var(--co)}
 .item[aria-pressed=true] small,.item[aria-pressed=true] .tag{color:var(--iv)}
 .num{grid-row:span 3;width:46px;height:46px;display:grid;place-items:center;font-family:Caveat,cursive;font-weight:700;font-size:26px;border:2px solid currentColor;border-radius:50% 45% 55% 48%/52% 50% 46% 50%}
@@ -203,8 +203,8 @@ const ACTS=[
  ["Live theatre","Culture","A play, whatever's on that week."],
  ["Escape room","Games","An hour to puzzle our way out together."],
  ["Pottery class","Make something","Get our hands muddy at the wheel."],
- ["Vulture sanctuary, Kanakapura","Outdoors","An early day trip out of the city to look for vultures."],
- ["Walk around Ulsoor Lake","Outdoors","A slow walk and a long chat by the water."],
+ ["Vulture sanctuary, Kanakapura","Nature","An early day trip out of the city to look for vultures."],
+ ["Walk around Ulsoor Lake","Nature","A slow walk and a long chat by the water."],
  ["Pint of View lecture","Learn something","A science talk in a pub."],
  ["Talks, panels and workshops","Learn something","Something at BIC or Atta Galatta."],
  ["Pickleball","Active","Easy to pick up, very hard to stop."],
@@ -213,13 +213,16 @@ const ACTS=[
  ["Board games night","Games","Catan, Wingspan and friends, indoors with snacks."],
  ["Cooking class","Make something","Learn a dish, then eat it."],
  ["Nehru Planetarium","Learn something","A sky show under the dome."],
- ["Cubbon Reads","Outdoors","Bring a book, read together in Cubbon Park."],
+ ["Cubbon Reads","Nature","Bring a book, read together in Cubbon Park."],
  ["Pub quiz","Games","Teams of trivia nerds. We'll need you."],
- ["Bird watching with a club","Outdoors","An early morning walk with binoculars and experts."],
+ ["Bird watching with a club","Nature","An early morning walk with binoculars and experts."],
  ["Shopping (random)","Out and about","No list, no plan. We wander and see what we find."],
  ["Movies","Culture","Whatever's showing. Popcorn is not optional."]
 ];
-const KINDS=["All",...new Set(ACTS.map(a=>a[1]))];
+const CATS=[["Culture","#dce4ff"],["Learn something","#e9defc"],["Games","#ffd3c9"],["Active","#ffe4c6"],["Nature","#d6efd9"],["Make something","#f6e3d2"],["Out and about","#d4ecf2"]];
+const CAT=Object.fromEntries(CATS);
+ACTS.sort((a,b)=>CATS.findIndex(c=>c[0]===a[1])-CATS.findIndex(c=>c[0]===b[1]));
+const KINDS=["All",...CATS.map(c=>c[0]).filter(k=>ACTS.some(a=>a[1]===k))];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let kind="All";const picked=new Set();
@@ -247,8 +250,8 @@ function drawEvents(){if(!EV)return;const S=EV.sources;
  const counts={};upcoming().forEach(e=>{const a=S[e.s]?.act;if(a)counts[a]=(counts[a]||0)+1});
  document.querySelectorAll(".item").forEach(b=>{const a=ACTS[+b.dataset.i][0];b.querySelector(".hint")?.remove();if(counts[a]){const h=document.createElement("span");h.className="hint";h.textContent=`${counts[a]} coming up, see What's on soon`;b.appendChild(h)}})}
 
-function drawFilters(){$("filters").innerHTML=KINDS.map(k=>`<button type="button" class="chip sketch" aria-pressed="${k===kind}" data-k="${esc(k)}">${esc(k)}</button>`).join("")}
-function drawMenu(){$("menu").innerHTML=ACTS.map((a,i)=>kind!=="All"&&a[1]!==kind?"":`<button type="button" class="item sketch" aria-pressed="${picked.has(i)}" data-i="${i}"><span class="num">${i+1}</span><b>${esc(a[0])}</b><span class="tag">${esc(a[1])}</span><small>${esc(a[2])}</small></button>`).join("")}
+function drawFilters(){$("filters").innerHTML=KINDS.map(k=>`<button type="button" class="chip sketch" aria-pressed="${k===kind}" data-k="${esc(k)}"${CAT[k]?` style="--c:${CAT[k]}"`:""}>${esc(k)}</button>`).join("")}
+function drawMenu(){$("menu").innerHTML=ACTS.map((a,i)=>kind!=="All"&&a[1]!==kind?"":`<button type="button" class="item sketch" aria-pressed="${picked.has(i)}" data-i="${i}" style="--c:${CAT[a[1]]||"#dce4ff"}"><span class="num">${i+1}</span><b>${esc(a[0])}</b><span class="tag">${esc(a[1])}</span><small>${esc(a[2])}</small></button>`).join("")}
 const order=()=>[...picked].sort((a,b)=>a-b);
 
 function drawPicks(){const ids=order();const evs=[...evPicked].map(i=>EV.events[i]);const n=ids.length+evs.length;
