@@ -48,7 +48,17 @@ h2{font-size:clamp(22px,2.8vw,32px)}
 .item b{font-weight:400;font-size:20px;line-height:1.2}
 .item small{font-size:16px;line-height:1.3}
 .tag{font-family:Caveat,cursive;font-weight:700;font-size:18px;color:var(--co)}
-.menuband{background:var(--blush)}
+.menuband{background:#c4361f;color:var(--iv)}
+.menuband .lede,.menuband .count{color:var(--iv)}
+.menuband .ghost{color:var(--iv);border-color:var(--iv)}
+.menuband .chip{background:var(--iv);color:var(--t,var(--co));border-color:var(--iv)}
+.menuband .chip[aria-pressed=true]{background:var(--co);color:var(--iv);border-color:var(--iv)}
+.menuband .item{background:var(--c);color:var(--t);border-color:var(--iv)}
+.menuband .item small,.menuband .item .tag,.menuband .item .hint{color:var(--t)}
+.menuband .item:hover{background:color-mix(in srgb,var(--c) 90%,var(--t))}
+.menuband .item[aria-pressed=true],.menuband .item[aria-pressed=true]:hover{background:var(--co);color:var(--iv);border-color:var(--iv);box-shadow:none}
+.menuband .item[aria-pressed=true] small,.menuband .item[aria-pressed=true] .tag,.menuband .item[aria-pressed=true] .hint{color:var(--iv)}
+.menuband :focus-visible{outline-color:var(--iv)}
 .book{background:var(--tom);color:var(--iv)}
 .book .lede,.book .msg{color:var(--iv)}
 .book .head2 svg{color:var(--iv)!important}
@@ -220,7 +230,8 @@ const ACTS=[
  ["Shopping (random)","Out and about","No list, no plan. We wander and see what we find."],
  ["Movies","Culture","Whatever's showing. Popcorn is not optional."]
 ];
-const CATS=[["Culture","#2147d6"],["Learn something","#c4361f"],["Games","#2147d6"],["Active","#c4361f"],["Nature","#2147d6"],["Make something","#c4361f"],["Out and about","#2147d6"]];
+const LB="#dce4ff;--t:#2147d6",LT="#fbd5cb;--t:#a8301b";
+const CATS=[["Culture",LB],["Learn something",LT],["Games",LB],["Active",LT],["Nature",LB],["Make something",LT],["Out and about",LB]];
 const CAT=Object.fromEntries(CATS);
 ACTS.sort((a,b)=>CATS.findIndex(c=>c[0]===a[1])-CATS.findIndex(c=>c[0]===b[1]));
 const KINDS=["All",...CATS.map(c=>c[0]).filter(k=>ACTS.some(a=>a[1]===k))];
